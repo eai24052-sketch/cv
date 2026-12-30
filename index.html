@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Aref+Ruqaa:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
-<script src="app.js" defer></script>
+<script src="app.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <header class="tag">
@@ -26,6 +26,7 @@
       <path class="pulse" pathLength="100" d="M36 10H324L350 36V434L324 460H36L10 434V45L36 19H315L341 45V425L315 451H45L19 425V54L45 28H306L332 54V416L306 442H54L28 416V63L54 37H297L323 63V407L297 433H63L37 407V72L63 46H288L314 72V398L288 424H192"/>
       <rect class="chip" x="168" y="412" width="24" height="24" rx="3"/>
     </svg>
+    <canvas class="sparks" aria-hidden="true"></canvas>
     <div class="who">
       <h1><span>مالك</span> <span>الاشتر</span> <span>مازن</span></h1>
       <p class="latin" lang="en" dir="ltr">Malik Al-Ashtar Mazen</p>
@@ -53,25 +54,71 @@
     <p>وإلى جانبها روبوتات محادثة تفهم اللغة الطبيعية (<bdi>NLP</bdi>)، ومشاريع في تعلم الآلة.</p>
   </section>
 
+  <section id="skills">
+    <h2>مهاراتي</h2>
+    <div class="board">
+      <div class="group">
+        <h3>الذكاء الاصطناعي</h3>
+        <ul>
+          <li lang="en" dir="ltr">Machine Learning</li>
+          <li lang="en" dir="ltr">Deep Learning</li>
+          <li lang="en" dir="ltr">NLP</li>
+          <li lang="en" dir="ltr">AI Chatbots</li>
+          <li lang="en" dir="ltr">TensorFlow</li>
+          <li lang="en" dir="ltr">PyTorch</li>
+          <li lang="en" dir="ltr">Scikit-learn</li>
+          <li lang="en" dir="ltr">MATLAB</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>البرمجة</h3>
+        <ul>
+          <li lang="en" dir="ltr">Python</li>
+          <li lang="en" dir="ltr">Web Development</li>
+          <li lang="en" dir="ltr">Application Development</li>
+          <li lang="en" dir="ltr">Digital Menus</li>
+          <li lang="en" dir="ltr">Process Automation</li>
+          <li lang="en" dir="ltr">Debugging</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>البيانات</h3>
+        <ul>
+          <li lang="en" dir="ltr">SQL</li>
+          <li lang="en" dir="ltr">NumPy</li>
+          <li lang="en" dir="ltr">Pandas</li>
+          <li lang="en" dir="ltr">Data Processing</li>
+          <li lang="en" dir="ltr">Data Analysis</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>النشر والعمل اليومي</h3>
+        <ul>
+          <li lang="en" dir="ltr">Git</li>
+          <li lang="en" dir="ltr">GitHub</li>
+          <li lang="en" dir="ltr">Project Deployment</li>
+          <li lang="en" dir="ltr">Cloud Technologies</li>
+          <li lang="en" dir="ltr">AWS</li>
+          <li lang="en" dir="ltr">Microsoft Office</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>في العمل مع الناس</h3>
+        <ul>
+          <li>العمل الجماعي</li>
+          <li>التواصل الفعال</li>
+          <li>التفكير التحليلي</li>
+          <li>حل المشكلات</li>
+          <li>سرعة التعلم</li>
+          <li>الكتابة السريعة على لوحة المفاتيح</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="experience">
     <h2>كيف أعمل</h2>
     <p>أفهم ما يحتاجه العميل أولاً، ثم أحوّله إلى حل برمجي وأبنيه وأنشره. إذا ظهر خطأ أبحث عن سببه وأصلحه. أستخدم <bdi>Python</bdi> لبناء النماذج الذكية وأتمتة العمليات، وأدير الكود بـ<bdi>Git</bdi> و<bdi>GitHub</bdi>.</p>
-  </section>
-
-  <section id="skills">
-    <h2>أدواتي</h2>
-    <dl>
-      <dt>الذكاء الاصطناعي</dt>
-      <dd dir="ltr" lang="en">Machine Learning, Deep Learning, NLP, AI Chatbots, TensorFlow, PyTorch, Scikit-learn</dd>
-      <dt>البرمجة</dt>
-      <dd dir="ltr" lang="en">Python, Web Development, Application Development, Debugging</dd>
-      <dt>البيانات</dt>
-      <dd dir="ltr" lang="en">SQL, NumPy, Pandas, Data Processing, Data Analysis</dd>
-      <dt>النشر والعمل اليومي</dt>
-      <dd dir="ltr" lang="en">Git, GitHub, Project Deployment, Cloud Technologies, Microsoft Office</dd>
-      <dt>وفي العمل مع الناس</dt>
-      <dd>العمل الجماعي، التواصل الفعال، التفكير التحليلي، حل المشكلات، سرعة التعلم، الكتابة السريعة على لوحة المفاتيح</dd>
-    </dl>
   </section>
 
   <section id="education">

@@ -13,6 +13,9 @@ body {
   font: 400 1.0625rem/1.8 "IBM Plex Sans Arabic", Tahoma, sans-serif;
 }
 .tag {
+  display: grid;
+  align-items: center;
+  min-height: 80svh;
   overflow: hidden;
   padding: 1.5rem 1rem;
   background: var(--film);
@@ -22,7 +25,9 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .plate {
+  position: relative;
   display: grid;
+  width: 100%;
   place-items: center;
   max-width: 25rem;
   margin: 0 auto;
@@ -37,10 +42,11 @@ body {
 .chip { fill: var(--copper); }
 .chip, .waves circle { transform-origin: 180px 424px; }
 .waves circle { stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; }
+.sparks { position: absolute; pointer-events: none; }
 .who { text-align: center; }
 h1 span { display: block; }
 h1, h2 { font-family: "Aref Ruqaa", Tahoma, serif; font-weight: 700; }
-h1 { font-size: min(3.5rem, 13.5vw); line-height: 1.25; }
+h1 { font-size: min(3.8rem, 14.6vw); line-height: 1.25; }
 .latin { margin-top: .75rem; color: var(--copper); font-weight: 500; }
 .role { margin-top: .5rem; line-height: 1.6; }
 
@@ -67,10 +73,37 @@ ul { padding: 0; list-style: none; }
 section li { padding-block: .2rem; }
 .done { font-size: 1.5rem; line-height: 1.9; text-wrap: balance; }
 .done b { font: 700 2.6rem/1 "Aref Ruqaa", Tahoma, serif; color: #8F4F22; }
-dt { font-weight: 500; }
-dd { margin: 0 0 .9rem; }
-dd[dir="ltr"] { text-align: right; }
-dd:last-child { margin-bottom: 0; }
+
+/* Skills: a circuit board the full width of the page */
+#skills {
+  margin-block: 1.5rem;
+  padding-block: 3rem;
+  background: var(--film);
+  color: var(--card);
+  box-shadow: 0 0 0 100vmax var(--film);
+  clip-path: inset(0 -100vmax);
+}
+#skills h2 { color: var(--copper); }
+.group { position: relative; padding: 0 2.75rem 2.5rem 0; }
+.group:last-child { padding-bottom: 0; }
+.group h3 { margin-bottom: .75rem; font-size: 1.1875rem; }
+.group ul { display: flex; flex-wrap: wrap; gap: .9rem 1.1rem; }
+.group li {
+  position: relative;
+  padding: .3rem .9rem;
+  border: 1.5px solid var(--copper);
+  border-radius: .3rem;
+  background: #1A444D;
+  font-weight: 500;
+  transition: background .25s, color .25s, transform .25s;
+}
+@media (hover: hover) {
+  .group li:hover { background: var(--copper); color: var(--ink); transform: translateY(-3px); }
+}
+.traces { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.traces path { fill: none; stroke: var(--copper); stroke-width: 2; }
+.traces circle { fill: var(--film); stroke: var(--copper); stroke-width: 2.5; }
+.traces .run { stroke: #FFF1E4; stroke-width: 3.5; stroke-linecap: round; opacity: 0; }
 a { color: inherit; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
 
@@ -81,15 +114,49 @@ a:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
   .contact { grid-template-columns: 1fr 1fr; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .js .wire { stroke-dasharray: 100; animation: draw 1.5s cubic-bezier(.6, 0, .3, 1) both; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .wire { stroke-dasharray: 100; animation: draw 1.2s cubic-bezier(.6, 0, .3, 1) both; }
   @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-  /* The name is written right to left, one word after the other */
-  .js h1 span { animation: write .75s .9s ease-in-out backwards; }
-  .js h1 span { animation-duration: .55s; }
-  .js h1 span:nth-child(2) { animation-delay: 1.4s; }
-  .js h1 span:nth-child(3) { animation-delay: 1.9s; }
-  @keyframes write { from { clip-path: inset(-30% 0 -30% 100%); } to { clip-path: inset(-30% 0 -30% 0); } }
-  .js .latin, .js .role { animation: ink .6s 2.4s ease-out backwards; }
+  /* app.js takes the name over; if it never does, the name still appears */
+  .js h1 { animation: ink .5s 4s backwards; }
+  .js .latin, .js .role { animation: rise .8s 2.3s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .js .role { animation-delay: 2.45s; }
   @keyframes ink { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+  /* Sections: the heading is written right to left, the rest rises after it */
+  .js section:not(.on) > *, .js .contact:not(.on) a { opacity: 0; }
+  .js section.on > h2 { animation: write .8s ease-in-out backwards; }
+  .js section.on > :not(h2) { animation: rise .8s .25s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .js section.on > :nth-child(3) { animation-delay: .4s; }
+  @keyframes write { from { clip-path: inset(-30% 0 -30% 100%); } to { clip-path: inset(-30% -5% -30% -5%); } }
+  .js .contact.on a { animation: rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .js .contact.on a + a { animation-delay: .15s; }
+
+  /* Skills: current runs down the trace and switches each chip on */
+  .js .group:not(.on) > * { opacity: 0; }
+  .js .group.on h3 { animation: rise .6s .15s backwards; }
+  .js .group.on .trace { stroke-dasharray: 1; animation: trace 1.3s cubic-bezier(.4, 0, .3, 1) backwards; }
+  @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .js .group.on li { animation: power .75s calc(.45s + var(--i) * .11s) backwards; }
+  @keyframes power {
+    0% { opacity: 0; transform: scale(.7); }
+    1% { opacity: 1; }
+    35% { transform: scale(1.09); background: #FFF1E4; color: var(--ink); box-shadow: 0 0 2.2rem var(--copper); }
+    50% { background: #1A444D; color: var(--card); box-shadow: 0 0 0 transparent; }
+    62% { background: var(--copper); color: var(--ink); box-shadow: 0 0 1.2rem var(--copper); }
+    100% { transform: none; box-shadow: 0 0 0 transparent; }
+  }
+  .js .group.live .run { stroke-dasharray: .07 2; animation: run 4.5s calc(1.8s + var(--i) * .7s) linear infinite backwards; }
+  @keyframes run {
+    0% { stroke-dashoffset: .07; opacity: 1; }
+    40% { stroke-dashoffset: -1; opacity: 1; }
+    41%, 100% { stroke-dashoffset: -1; opacity: 0; }
+  }
+
+  /* The card falls back as the page scrolls past it */
+  @supports (animation-timeline: scroll()) {
+    .js .plate { animation: leave linear both; animation-timeline: scroll(); animation-range: 0 80svh; }
+    @keyframes leave { to { scale: .72; opacity: .15; translate: 0 18%; } }
+  }
 }
