@@ -1,0 +1,58 @@
+/* Colours come from an NFC inlay: petrol film, copper antenna, pale card stock */
+:root {
+  --film: #12343B;
+  --copper: #DB9A6C;
+  --card: #E3EBEA;
+  --ink: #132A2F;
+  --muted: #4C666B;
+  --line: #BCCBCA;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--card);
+  color: var(--ink);
+  font: 400 1.0625rem/1.8 "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+.tag {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  background: var(--film);
+  color: var(--card);
+}
+.coil, .who { grid-area: 1 / 1; }
+.coil { width: min(100%, 25rem); height: auto; }
+.coil path {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: draw 1.6s ease-out;
+}
+.coil rect { fill: var(--copper); }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.who { text-align: center; }
+h1, h2 { font-family: "Reem Kufi", Tahoma, sans-serif; font-weight: 600; }
+h1 { font-size: 4.25rem; line-height: 1.15; }
+.latin { margin-top: .75rem; color: var(--copper); font-weight: 500; }
+.role { margin-top: .5rem; line-height: 1.6; }
+
+main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.note { margin-bottom: 1.5rem; }
+section {
+  display: grid;
+  gap: .25rem 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+h2 { font-size: 1.35rem; line-height: 1.5; }
+.soon { color: var(--muted); }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+
+@media (min-width: 40rem) {
+  section { grid-template-columns: 12rem 1fr; align-items: baseline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coil path { animation: none; }
+}
