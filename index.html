@@ -11,62 +11,55 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312343B'/%3E%3Cpath d='M7 7H25V25H11V11H21V21H16' fill='none' stroke='%23DB9A6C' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Reem+Kufi:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Aref+Ruqaa:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="app.js" defer></script>
 </head>
 <body>
 <header class="tag">
-  <svg class="coil" viewBox="0 0 360 470" aria-hidden="true">
-    <path pathLength="1" d="M36 10H324L350 36V434L324 460H36L10 434V45L36 19H315L341 45V425L315 451H45L19 425V54L45 28H306L332 54V416L306 442H54L28 416V63L54 37H297L323 63V407L297 433H63L37 407V72L63 46H288L314 72V398L288 424H192"/>
-    <rect x="168" y="412" width="24" height="24" rx="3"/>
-  </svg>
-  <div class="who">
-    <h1>مالك<br>مازن</h1>
-    <p class="latin" lang="en" dir="ltr">Malik Mazin</p>
-    <p class="role">مهندس ذكاء اصطناعي<br>ومطور برمجيات</p>
+  <div class="plate">
+    <svg class="coil" viewBox="0 0 360 470" aria-hidden="true">
+      <g class="waves"><circle cx="180" cy="424" r="14"/><circle cx="180" cy="424" r="14"/><circle cx="180" cy="424" r="14"/></g>
+      <path class="wire" pathLength="100" d="M36 10H324L350 36V434L324 460H36L10 434V45L36 19H315L341 45V425L315 451H45L19 425V54L45 28H306L332 54V416L306 442H54L28 416V63L54 37H297L323 63V407L297 433H63L37 407V72L63 46H288L314 72V398L288 424H192"/>
+      <path class="pulse halo" pathLength="100" d="M36 10H324L350 36V434L324 460H36L10 434V45L36 19H315L341 45V425L315 451H45L19 425V54L45 28H306L332 54V416L306 442H54L28 416V63L54 37H297L323 63V407L297 433H63L37 407V72L63 46H288L314 72V398L288 424H192"/>
+      <path class="pulse" pathLength="100" d="M36 10H324L350 36V434L324 460H36L10 434V45L36 19H315L341 45V425L315 451H45L19 425V54L45 28H306L332 54V416L306 442H54L28 416V63L54 37H297L323 63V407L297 433H63L37 407V72L63 46H288L314 72V398L288 424H192"/>
+      <rect class="chip" x="168" y="412" width="24" height="24" rx="3"/>
+    </svg>
+    <div class="who">
+      <h1><span>مالك</span> <span>مازن</span></h1>
+      <p class="latin" lang="en" dir="ltr">Malik Mazin</p>
+      <p class="role">مهندس ذكاء اصطناعي<br>ومطور برمجيات</p>
+    </div>
   </div>
 </header>
 
 <main>
   <address class="contact" id="contact">
-    <a href="tel:+9647732888446"><span>اتصال</span><bdi dir="ltr">0773 288 8446</bdi></a>
-    <a href="mailto:malikmazinai@gmail.com"><span>إيميل</span><bdi dir="ltr">malikmazinai@gmail.com</bdi></a>
+    <a href="tel:+9647732888446"><span>اتصل بي</span><bdi dir="ltr">0773 288 8446</bdi></a>
+    <a href="mailto:malikmazinai@gmail.com"><span>راسلني</span><bdi dir="ltr">malikmazinai@gmail.com</bdi></a>
   </address>
 
+  <div class="cv">
+
   <section id="about">
-    <h2>نبذة</h2>
-    <p>مهندس ذكاء اصطناعي ومطور <bdi>Python</bdi>، خريج هندسة الذكاء الاصطناعي من جامعة الشعب. أعمل مستقلاً منذ سنة ونصف في تطوير المواقع والتطبيقات والمنيوهات الإلكترونية، وفي بناء روبوتات المحادثة الذكية ومشاريع تعلم الآلة.</p>
+    <h2>من أنا</h2>
+    <p>أنا مالك، خريج هندسة الذكاء الاصطناعي من جامعة الشعب. منذ سنة ونصف وأنا أعمل مستقلاً: أبني مواقع وتطبيقات، وأصمم منيوهات إلكترونية للمطاعم، وأطور روبوتات محادثة ومشاريع تعلم آلة.</p>
   </section>
 
   <section id="projects">
-    <h2>المشاريع</h2>
-    <ul class="count">
-      <li><b>20</b><span>منيو إلكتروني تفاعلي للمطاعم</span></li>
-      <li><b>10</b><span>مواقع إلكترونية حسب احتياج العملاء</span></li>
-      <li><b>6</b><span>تطبيقات إلكترونية</span></li>
-    </ul>
-    <p class="more">إضافة إلى روبوتات محادثة ذكية بمعالجة اللغة الطبيعية (<bdi>NLP</bdi>)، ومشاريع في تعلم الآلة.</p>
+    <h2>ماذا أنجزت</h2>
+    <p class="done"><b>20</b> منيو إلكترونياً للمطاعم، و<b>10</b> مواقع، و<b>6</b> تطبيقات.</p>
+    <p>وإلى جانبها روبوتات محادثة تفهم اللغة الطبيعية (<bdi>NLP</bdi>)، ومشاريع في تعلم الآلة.</p>
   </section>
 
   <section id="experience">
-    <h2>الخبرة</h2>
-    <div>
-      <h3>مطور ذكاء اصطناعي وبرمجيات مستقل</h3>
-      <p class="meta">سنة ونصف</p>
-      <ul>
-        <li>تصميم وتطوير المواقع والتطبيقات الإلكترونية.</li>
-        <li>تصميم المنيوهات الإلكترونية التفاعلية للمطاعم والمتاجر.</li>
-        <li>بناء روبوتات المحادثة بتقنيات الذكاء الاصطناعي ومعالجة اللغة الطبيعية.</li>
-        <li>استخدام <bdi>Python</bdi> في تطوير البرمجيات وبناء النماذج الذكية وأتمتة العمليات.</li>
-        <li>تحليل متطلبات العملاء وتحويلها إلى حلول برمجية.</li>
-        <li>اكتشاف الأخطاء البرمجية والتقنية وحلها.</li>
-        <li>إدارة النسخ البرمجية ونشر المشاريع باستخدام <bdi>Git</bdi> و<bdi>GitHub</bdi>.</li>
-      </ul>
-    </div>
+    <h2>كيف أعمل</h2>
+    <p>أفهم ما يحتاجه العميل أولاً، ثم أحوّله إلى حل برمجي وأبنيه وأنشره. إذا ظهر خطأ أبحث عن سببه وأصلحه. أستخدم <bdi>Python</bdi> لبناء النماذج الذكية وأتمتة العمليات، وأدير الكود بـ<bdi>Git</bdi> و<bdi>GitHub</bdi>.</p>
   </section>
 
   <section id="skills">
-    <h2>المهارات</h2>
+    <h2>أدواتي</h2>
     <dl>
       <dt>الذكاء الاصطناعي</dt>
       <dd dir="ltr" lang="en">Machine Learning, Deep Learning, NLP, AI Chatbots, TensorFlow, PyTorch, Scikit-learn</dd>
@@ -74,15 +67,15 @@
       <dd dir="ltr" lang="en">Python, Web Development, Application Development, Debugging</dd>
       <dt>البيانات</dt>
       <dd dir="ltr" lang="en">SQL, NumPy, Pandas, Data Processing, Data Analysis</dd>
-      <dt>الأدوات</dt>
+      <dt>النشر والعمل اليومي</dt>
       <dd dir="ltr" lang="en">Git, GitHub, Project Deployment, Cloud Technologies, Microsoft Office</dd>
-      <dt>المهارات الشخصية</dt>
+      <dt>وفي العمل مع الناس</dt>
       <dd>العمل الجماعي، التواصل الفعال، التفكير التحليلي، حل المشكلات، سرعة التعلم، الكتابة السريعة على لوحة المفاتيح</dd>
     </dl>
   </section>
 
   <section id="education">
-    <h2>التعليم</h2>
+    <h2>دراستي</h2>
     <div>
       <h3>بكالوريوس هندسة الذكاء الاصطناعي</h3>
       <p class="meta">جامعة الشعب، 2026</p>
@@ -90,7 +83,7 @@
   </section>
 
   <section id="certificates">
-    <h2>الدورات والشهادات</h2>
+    <h2>دورات أخذتها</h2>
     <ul>
       <li><bdi>Machine Learning</bdi> باستخدام <bdi>AWS</bdi>، من <bdi>Google &amp; Amazon</bdi></li>
       <li><bdi>Machine Learning</bdi>، من <bdi>MATLAB</bdi></li>
@@ -100,9 +93,10 @@
   </section>
 
   <section id="languages">
-    <h2>اللغات</h2>
+    <h2>لغاتي</h2>
     <p>العربية: اللغة الأم<br>الإنجليزية: جيد جداً</p>
   </section>
+  </div>
 </main>
 </body>
 </html>
